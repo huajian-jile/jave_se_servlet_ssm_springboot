@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>教师 - Spring Boot</title>
+  <link rel="stylesheet" href="/app.css"/>
+  <script src="/_crud.js"></script>
+</head>
+<body>
+<nav>
+  <a href="/">首页</a>
+  <a href="/students.html">学生</a>
+  <a href="/classes.html">班级</a>
+  <strong>教师</strong>
+  <a href="/scores.html">成绩</a>
+</nav>
+
+<div class="grid">
+  <div class="card">
+    <h3>教师列表</h3>
+    <div class="muted">提示：先执行 `sql/upgrade_add_teacher_module.sql` 才会有 teacher 表。</div>
+    <div id="error" class="error"></div>
+    <table id="tbl">
+      <thead>
+      <tr><th>ID</th><th>工号</th><th>姓名</th><th>性别</th><th>教研组</th><th>职称</th><th>状态</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="row">
+      <button onclick="reload()">刷新</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>新增教师</h3>
+    <div class="row"><label>工号</label><input id="teacherNo"></div>
+    <div class="row"><label>姓名</label><input id="name"></div>
+    <div class="row"><label>性别</label><input id="gender" value="男"></div>
+    <div class="row"><label>教研组</label><input id="deptGroup"></div>
+    <div class="row"><label>职称</label><input id="title"></div>
+    <div class="row"><label>电话</label><input id="phone"></div>
+    <div class="row">
+      <button onclick="create()">新增</button>
+    </div>
+  </div>
+</div>
+
+<script>
+async function reload() {
+  clearError();
+  try {
+    const data = await apiGet("/api/teachers");
+    const tb = document.querySelector("#tbl tbody");
+    tb.innerHTML = "";
+    for (const r of data) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${r.id ?? ""}</td><td>${r.teacherNo ?? ""}</td><td>${r.name ?? ""}</td><td>${r.gender ?? ""}</td><td>${r.deptGroup ?? ""}</td><td>${r.title ?? ""}</td><td>${r.status ?? ""}</td>`;
+      tb.appendChild(tr);
+    }
+  } catch (e) {
+    showError(e);
+  }
+}
+
+async function create() {
+  clearError();
+  try {
+    const body = {
+      teacherNo: $("teacherNo").value.trim(),
+      name: $("name").value.trim(),
+      gender: $("gender").value.trim(),
+      deptGroup: $("deptGroup").value.trim(),
+      title: $("title").value.trim(),
+      phone: $("phone").value.trim(),
+      status: "在职"
+    };
+    await apiJson("POST", "/api/teachers", body);
+    await reload();
+  } catch (e) {
+    showError(e);
+  }
+}
+
+reload();
+</script>
+</body>
+</html>
+

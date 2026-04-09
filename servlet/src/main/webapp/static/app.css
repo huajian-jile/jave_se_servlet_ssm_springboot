@@ -1,0 +1,14 @@
+body { font-family: system-ui, -apple-system, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 24px; }
+.card { max-width: 520px; padding: 16px; border: 1px solid #e6e6e6; border-radius: 10px; background: #fff; }
+.row { margin: 10px 0; }
+label { display: inline-block; width: 90px; color: #333; }
+input { padding: 8px 10px; width: 300px; }
+button { padding: 8px 14px; cursor: pointer; }
+.error { color: #b00020; margin: 8px 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #eee; padding: 8px; text-align: left; }
+th { background: #fafafa; }
+.nav { display:flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.spacer { flex: 1; }
+.muted { color: #666; }
+

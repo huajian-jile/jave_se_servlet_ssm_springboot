@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.ssm.mapper.StudentMapper">
+
+    <select id="list" resultType="org.example.ssm.model.Student">
+        select id,
+               student_no as studentNo,
+               name,
+               gender,
+               class_id as classId
+        from student
+        order by id desc
+        limit 500
+    </select>
+
+    <insert id="insert" parameterType="org.example.ssm.model.Student">
+        insert into student (student_no, name, gender, enroll_year, class_id, status)
+        values (#{studentNo}, #{name}, #{gender}, 2024, #{classId}, '在读')
+    </insert>
+
+    <update id="update" parameterType="org.example.ssm.model.Student">
+        update student
+        set student_no = #{studentNo},
+            name = #{name},
+            gender = #{gender},
+            class_id = #{classId}
+        where id = #{id}
+    </update>
+
+    <delete id="delete">
+        delete from student where id = #{id}
+    </delete>
+
+</mapper>
+

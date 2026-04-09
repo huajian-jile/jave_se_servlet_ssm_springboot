@@ -1,0 +1,18 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page import="org.example.servlet.dao.UserDao.User" %>
+<%
+    User u = (User) session.getAttribute("user");
+%>
+<div class="nav">
+  <a href="<%=request.getContextPath()%>/app/dashboard">概览</a>
+  <a href="<%=request.getContextPath()%>/app/students">学生</a>
+  <a href="<%=request.getContextPath()%>/app/classes">班级</a>
+  <a href="<%=request.getContextPath()%>/app/teachers">教师</a>
+  <a href="<%=request.getContextPath()%>/app/exams">考试</a>
+  <a href="<%=request.getContextPath()%>/app/scores">成绩录入</a>
+  <a href="<%=request.getContextPath()%>/app/analysis">成绩分析</a>
+  <span class="spacer"></span>
+  <span class="muted"><%= u == null ? "" : (u.realName() + " · " + u.roleName()) %></span>
+  <a href="<%=request.getContextPath()%>/logout">退出</a>
+</div>
+

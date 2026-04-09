@@ -1,0 +1,19 @@
+server:
+  port: 8086
+
+spring:
+  datasource:
+    url: ${JDBC_URL:jdbc:mysql://localhost:3306/smart_campus?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    username: ${JDBC_USER:root}
+    password: ${JDBC_PASSWORD:root}
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
